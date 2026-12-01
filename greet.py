@@ -33,6 +33,10 @@ from constants import (
 
 
 def check_name_validity(player_name: str) -> bool:
+    if player_name.isalpha(): 
+        return True 
+    else: 
+        return False 
     """
     Check whether the player's name is valid.
 
@@ -75,17 +79,17 @@ def randomize_stats() -> dict[str, int]:
     # Use random.randint(low, high)
     # and the constants imported above.
 
-    starting_money = ...
-    starting_health = ...
-    starting_min_dmg = ...
-    starting_max_dmg = ...
+    starting_money = random.randint({STARTING_MONEY_LOW},{STARTING_MONEY_HIGH})
+    starting_health = random.randint({STARTING_HEALTH_LOW},{STARTING_HEALTH_HIGH}) 
+    starting_min_dmg = random.randint({STARTING_MIN_DMG_LOW},{STARTING_MIN_DMG_HIGH}) 
+    starting_max_dmg = random.randint({STARTING_MAX_DMG_LOW},{STARTING_MAX_DMG_HIGH})
 
     # Return a dictionary containing the four values above.
     return {
-        "money": ...,
-        "health": ...,
-        "min_damage": ...,
-        "max_damage": ...,
+        "money": starting_money,
+        "health": starting_health,
+        "min_damage": starting_min_dmg,
+        "max_damage": starting_max_dmg,
     }
 
 
