@@ -51,19 +51,19 @@ def check_if_win_or_dead(
     # If the enemy has no health left,
     # the player won.
     # HINT: look at what attributes the enemy has
-    if ...:
-        fights_over = ...
-        winner = ...
+    if enemy.health <= 0:
+        fights_over = True
+        winner = "Player" 
 
     # Otherwise, if the player has no health left,
     # the enemy won.
     # HINT: look at what attributes the player has
-    elif ...:
-        fights_over = ...
-        winner = ...
+    elif player.health <= 0:
+        fights_over = True
+        winner = "Enemy"
 
     # Return BOTH values as a tuple.
-    return ..., ...
+    return fights_over, winner 
 
 
 def fight_or_run(player: Player, enemy: Enemy) -> str:
