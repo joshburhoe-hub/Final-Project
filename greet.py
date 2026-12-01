@@ -116,10 +116,10 @@ def display_stats(stats: dict[str, int]):
 
     print(WIZARD_STATS_MESSAGE)
 
-    print(...)
-    print(...)
-    print(...)
-    print(...)
+    print(f"Money: {stats["money"]}")
+    print(f"Health: {stats["health"]}")
+    print(f"Minimum Damage: {stats["min_damage"]}")
+    print(f"Maximum Damage: {stats["max_damage"]}")
 
 
 def wizard_reroll(player_name: str) -> dict[str, int]:
@@ -234,7 +234,7 @@ def initialize_player() -> Player:
     player = Player(
         name=...,
         money=...,
-        max_health=...,
+        max_health=stats["health"],
         min_damage=...,
         max_damage=...,
     )
