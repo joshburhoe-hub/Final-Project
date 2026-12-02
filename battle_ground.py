@@ -263,24 +263,24 @@ def rps(player: Player, enemy: Enemy) -> int:
     """
 
     # Ask the player to choose Rock, Paper, or Scissors.
-    player_rps_choice = ...
+    player_rps_choice = input("Choose Rock, Paper, or Scissors: ") 
 
     # Validate the player's choice.
-    while ...:
-        player_rps_choice = ...
+    while player_rps_choice != 1 or player_rps_choice != 2 or player_rps_choice != 3:
+        player_rps_choice = input("Choose Rock, Paper, or Scissors: ") 
 
     # The player's input is currently a string.
     # Convert it to an integer.
-    player_rps_choice = ...
+    player_rps_choice = int(player_rps_choice) 
 
     # Ask the Enemy object to generate its RPS choice.
     # HINT: Look at the Enemy methods in game_utils.py.
-    enemy_rps_choice = ...
+    enemy_rps_choice = enemy.rps_choice() 
 
     # Determine who won the round.
-    rps_outcome = ...
+    rps_outcome = determine_rps_winner(player_rps_choice, enemy_rps_choice)
 
-    return ...
+    return rps_outcome 
 
 
 def flee():
@@ -289,7 +289,7 @@ def flee():
     and returned to town.
     """
 
-    print(...)
+    print("You fled the battle and now live to fight another day!")
 
 
 def defeat():
@@ -303,12 +303,12 @@ def defeat():
     4. End the program.
     """
 
-    print(...)
-    print(...)
+    print("Your health reached zero!")
+    print("~GAME OVER~")
 
     # Pause before ending the program.
     # Hint: use an input() without assignment
-    ...
+    input("Press enter to continue.") 
 
     # End the program.
     sys.exit()
