@@ -389,7 +389,7 @@ def battle(player: Player):
     fights_over = False
     winner = ""
 
-    # Continue until the battle ends.
+    # Continue until the battle ends. 
     while not fights_over:
 
         # Choice "1" means fight.
