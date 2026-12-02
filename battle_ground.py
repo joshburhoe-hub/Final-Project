@@ -308,7 +308,7 @@ def defeat():
 
     # Pause before ending the program.
     # Hint: use an input() without assignment
-    input("Press enter to continue.") 
+    input("Press enter to continue.")
 
     # End the program.
     sys.exit()
@@ -335,12 +335,12 @@ def victory(player: Player, enemy: Enemy):
     print(...)
 
     # Generate a random reward from 5 through 10 gold.
-    gold = ...
+    gold = random.randint(5,10) 
 
-    print(...)
+    print(f"You gained {gold} gold!")
 
     # Add the reward to the player's money.
-    player.money += ...
+    player.money += gold 
 
 
 #######################################################
