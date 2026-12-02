@@ -207,36 +207,36 @@ def handle_outcome(
 
     # Outcome 1 means the player won the RPS round.
     # HINT: rps_outcome is an integer: 1 = player wins, 2 = enemy wins, 3 = draw.
-    if ...:
+    if rps_outcome == 1:
 
         # Generate damage using the player's damage range.
         dmg_amount = random.randint(
-            ...,
-            ...
+            player.min_damage,
+            player.max_damage
         )
 
         print(f"You deal {dmg_amount} damage to the enemy!")
 
         # Apply damage to the enemy.
         # HINT: Look at the Enemy methods in game_utils.py.
-        ...
+        enemy.take_damage(dmg_amount) 
 
     # Outcome 2 means the enemy won the RPS round.
-    elif ...:
+    elif rps_outcome == 2:
 
         # Generate damage using the enemy's damage range.
         dmg_amount = random.randint(
-            ...,
-            ...
+            enemy.min_damage,
+            enemy.max_damage
         )
 
         print(f"You take {dmg_amount} damage!")
 
         # Apply damage to the player.
-        ...
+        player.take_damage(dmg_amount)
 
     # Outcome 3 is a draw, so no damage occurs.
-    elif ...:
+    elif rps_outcome == 3:
         pass
 
 
