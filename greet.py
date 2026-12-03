@@ -54,7 +54,7 @@ def check_name_validity(player_name: str) -> bool:
     # Remember the string method:
     # my_string.isalpha()
 
-    pass
+    
 
 
 def randomize_stats() -> dict[str, int]:
@@ -65,7 +65,7 @@ def randomize_stats() -> dict[str, int]:
     and maximum damage should each be generated using the
     corresponding constants imported from constants.py.
 
-    Returns:
+    Returns:b
         A dictionary containing the following keys:
         - "money"
         - "health"
