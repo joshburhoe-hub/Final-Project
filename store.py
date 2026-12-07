@@ -138,7 +138,7 @@ def shop(player: Player):
             if player.has_paper_armor == True:
                 print("You already own Paper Armor!")
 
-            elif player.money() >= PAPER_PRICE:
+            elif player.money >= PAPER_PRICE:
 
                 # Pay for the item.
                 player.pay_gold(PAPER_PRICE)
@@ -163,10 +163,10 @@ def shop(player: Player):
         # ----------------------------------------------------
         elif player_store_choice == "3":
 
-            if player.has_sharpened_scissors() == True:
+            if player.has_sharpened_scissors == True:
                 print("You already own Sharpened Scissors!")
 
-            elif player.money() >= SCISSORS_PRICE:
+            elif player.money >= SCISSORS_PRICE:
 
                 # Pay for the item.
                 player.pay_gold(SCISSORS_PRICE) 
@@ -175,7 +175,7 @@ def shop(player: Player):
                 player.has_sharpened_scissors = True 
 
                 # Apply the maximum-damage bonus.
-                player.update_max_damage(SCISSORS_MAX_DAMAGE_BONUS) 
+                player.update_max_dmg(SCISSORS_MAX_DAMAGE_BONUS) 
 
                 print("You bought Sharpened Scissors!")
                 print(
@@ -196,7 +196,7 @@ def shop(player: Player):
                 print("You already have the Crown of the Three Hands!")
 
             # Otherwise, check whether the player can afford it.
-            elif player.money() >= CROWN_PRICE:
+            elif player.money >= CROWN_PRICE:
 
                 # Pay for the crown.
                 player.pay_gold(CROWN_PRICE)
