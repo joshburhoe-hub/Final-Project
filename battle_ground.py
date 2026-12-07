@@ -53,14 +53,14 @@ def check_if_win_or_dead(
     # HINT: look at what attributes the enemy has
     if enemy.health <= 0:
         fights_over = True
-        winner = "Player" 
+        winner = player
 
     # Otherwise, if the player has no health left,
     # the enemy won.
     # HINT: look at what attributes the player has
     elif player.health <= 0:
         fights_over = True
-        winner = "Enemy"
+        winner == enemy
 
     # Return BOTH values as a tuple.
     return fights_over, winner 
@@ -162,7 +162,7 @@ def determine_rps_winner(
     ):
         print(
             f"You win! {player_choice_text} "
-            f"beats {enemy_choice_text}!"
+            f"beats {enemy_choice_text}"
         )
         return 1
 
@@ -332,7 +332,7 @@ def victory(player: Player, enemy: Enemy):
     print()
 
     # Display the defeated enemy's name.
-    print(f"You have defeated {enemy}!")
+    print(f"You have defeated {enemy.name}!")
 
     # Generate a random reward from 5 through 10 gold.
     gold = random.randint(5,10) 
@@ -420,10 +420,10 @@ def battle(player: Player):
 
     # Handle the final result.
     if winner == player:
-        victory(player,enemy)
+        victory(player, enemy) 
 
     elif winner == enemy:
-        defeat(player,enemy) 
+        defeat(player, enemy)
 
     # Pause before returning to town.
     input("Press Enter to continue...")

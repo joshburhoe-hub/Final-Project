@@ -110,7 +110,7 @@ def chose_what_to_do(player: Player) -> str:
     #
     # HINT:
     # my_string.replace("old text", "new text")
-    main_message = MAIN_SCREEN.replace("~PLAYERNAME~",f"~{player.name}~")
+    main_message = MAIN_SCREEN.replace("~PLAYERNAME~",f"{player.name}")
 
     # Display the menu and get the player's choice.
     game_state = input(main_message)
