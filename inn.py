@@ -63,7 +63,7 @@ def rest(player: Player):
 
             # Check whether the player has enough gold.
             # HINT: look at the player class' attributes.
-            if player.money()>= INN_PRICE:
+            if player.money >= INN_PRICE:
 
                 # Pay for the room.
                 # HINT: Look at the methods available in the Player class.
