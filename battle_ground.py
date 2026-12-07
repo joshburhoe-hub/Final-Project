@@ -53,14 +53,14 @@ def check_if_win_or_dead(
     # HINT: look at what attributes the enemy has
     if enemy.health <= 0:
         fights_over = True
-        winner = player
+        winner = "player"
 
     # Otherwise, if the player has no health left,
     # the enemy won.
     # HINT: look at what attributes the player has
     elif player.health <= 0:
         fights_over = True
-        winner == enemy
+        winner = "enemy" 
 
     # Return BOTH values as a tuple.
     return fights_over, winner 
@@ -419,10 +419,10 @@ def battle(player: Player):
             input("Press Enter to continue...")
 
     # Handle the final result.
-    if winner == player:
+    if winner == "player":
         victory(player, enemy) 
 
-    elif winner == enemy:
+    elif winner == "enemy":
         defeat(player, enemy)
 
     # Pause before returning to town.
