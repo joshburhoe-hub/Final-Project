@@ -162,7 +162,7 @@ def determine_rps_winner(
     ):
         print(
             f"You win! {player_choice_text} "
-            f"beats {enemy_choice_text}"
+            f"beats {enemy_choice_text}!"
         )
         return 1
 
@@ -420,10 +420,10 @@ def battle(player: Player):
 
     # Handle the final result.
     if winner == player:
-        victory(player, enemy) 
+        victory(player,enemy)
 
     elif winner == enemy:
-        defeat()
+        defeat(player,enemy) 
 
     # Pause before returning to town.
     input("Press Enter to continue...")
