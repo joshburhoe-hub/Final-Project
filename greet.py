@@ -79,10 +79,10 @@ def randomize_stats() -> dict[str, int]:
     # Use random.randint(low, high)
     # and the constants imported above.
 
-    starting_money = random.randint({STARTING_MONEY_LOW},{STARTING_MONEY_HIGH})
-    starting_health = random.randint({STARTING_HEALTH_LOW},{STARTING_HEALTH_HIGH}) 
-    starting_min_dmg = random.randint({STARTING_MIN_DMG_LOW},{STARTING_MIN_DMG_HIGH}) 
-    starting_max_dmg = random.randint({STARTING_MAX_DMG_LOW},{STARTING_MAX_DMG_HIGH})
+    starting_money = random.randint(STARTING_MONEY_LOW,STARTING_MONEY_HIGH)
+    starting_health = random.randint(STARTING_HEALTH_LOW,STARTING_HEALTH_HIGH) 
+    starting_min_dmg = random.randint(STARTING_MIN_DMG_LOW,STARTING_MIN_DMG_HIGH) 
+    starting_max_dmg = random.randint(STARTING_MAX_DMG_LOW,STARTING_MAX_DMG_HIGH)
 
     # Return a dictionary containing the four values above.
     return {
@@ -155,7 +155,7 @@ def wizard_reroll(player_name: str) -> dict[str, int]:
     letters_remaining = len(player_name) 
 
     # Generate the first set of stats.
-    stats = randomize_stats() 
+    stats = randomize_stats()
 
     # Keep going until the player accepts their stats
     # or runs out of letters.
@@ -167,11 +167,11 @@ def wizard_reroll(player_name: str) -> dict[str, int]:
         print(f"\nLetters remaining: {letters_remaining}")
 
         # Ask the player whether they want to keep or reroll.
-        choice = input("Do you want to keep your current stats or reroll? \n1. Keep current stats \n2. Reroll stats")
+        choice = input("Do you want to keep your current stats or reroll? 1. Keep current stats 2. Reroll stats")
 
         # Validate the player's choice.
-        while choice != "1" or choice != "2":
-            choice = input("Do you want to keep your current stats or reroll? \n1. Keep current stats \n2. Reroll stats")
+        while choice != "1" and choice != "2":
+            choice = input("Do you want to keep your current stats or reroll? 1. Keep current stats 2. Reroll stats")
 
         # Choice "1" means keep the current stats.
         if choice == "1": 
@@ -232,7 +232,7 @@ def initialize_player() -> Player:
     # Use stats["health"] as the player's max_health.
     # Player automatically initializes current health to max_health.
     player = Player(
-        name=stats["name"],
+        name=player_name,
         money=stats["money"],
         max_health=stats["health"],
         min_damage=stats["min_damage"],

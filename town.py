@@ -116,7 +116,7 @@ def chose_what_to_do(player: Player) -> str:
     game_state = input("What would you like to do? \n1. Shopping \n2. Fighting \n 3. Resting \nType 'exit' to quit")
 
     # Validate the player's choice.
-    while game_state != "1" or game_state != "2" or game_state != "3" or game_state != "exit":
+    while game_state != "1" and game_state != "2" and game_state != "3" and game_state != "exit":
         game_state = input("What would you like to do? \n1. Shopping \n2. Fighting \n3. Resting \nType 'exit' to quit") 
 
     # Return the validated choice to game.py.

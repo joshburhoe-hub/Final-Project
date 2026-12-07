@@ -95,7 +95,7 @@ def shop(player: Player):
         player_store_choice = input("What would you like to buy? \n1. Weighted Rock \n2. Paper Armor \n3. Sharpened Scissors \n4. Crown of the Three Hands \n5. Exit Shop")
 
         # Validate the player's choice.
-        while player_store_choice != "1" and player_store_choice != "2" and player_store_choice != "3" and player_store_choice != "4": 
+        while player_store_choice != "1" and player_store_choice != "2" and player_store_choice != "3" and player_store_choice != "4" and player_store_choice != "5": 
             player_store_choice = input("What would you like to buy? \n1. Weighted Rock \n2. Paper Armor \n3. Sharpened Scissors \n4. Crown of the Three Hands \n5. Exit Shop")
 
         # ----------------------------------------------------
@@ -104,11 +104,11 @@ def shop(player: Player):
         if player_store_choice == "1":
 
             # First, check whether the player already owns it.
-            if player.has_weighted_rock() == True:
+            if player.has_weighted_rock == True:
                 print("You already own a Weighted Rock!")
 
             # Otherwise, check whether the player can afford it.
-            elif player.money() >= ROCK_PRICE:
+            elif player.money >= ROCK_PRICE:
 
                 # Subtract the price from the player's money.
                 # HINT: Look at the Player methods in game_utils.py.
@@ -119,7 +119,7 @@ def shop(player: Player):
 
                 # Apply the minimum-damage bonus.
                 # HINT: Look at the Player methods in game_utils.py.
-                player.update_min_damage_bonus(ROCK_MIN_DAMAGE_BONUS) 
+                player.update_min_dmg(ROCK_MIN_DAMAGE_BONUS) 
 
                 print("You bought a Weighted Rock!")
                 print(

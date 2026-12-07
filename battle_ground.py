@@ -100,7 +100,7 @@ def fight_or_run(player: Player, enemy: Enemy) -> str:
     fight_message = fight_message.replace("~ENEMYNAME~", f"{player.health}") 
 
     # Ask the player whether they want to fight or run.
-    fight_run_choice = input("Do you want to run or continue fighting? \n1. Fight \n2. Run") 
+    fight_run_choice = input(f"{FIGHT_RUN_MESSAGE}") 
 
     # Validate the player's choice.
     while fight_run_choice != "1" or fight_run_choice != "2":
@@ -266,7 +266,7 @@ def rps(player: Player, enemy: Enemy) -> int:
     player_rps_choice = input("Choose Rock, Paper, or Scissors: ") 
 
     # Validate the player's choice.
-    while player_rps_choice != 1 or player_rps_choice != 2 or player_rps_choice != 3:
+    while player_rps_choice != 1 and player_rps_choice != 2 and player_rps_choice != 3:
         player_rps_choice = input("Choose Rock, Paper, or Scissors: ") 
 
     # The player's input is currently a string.
@@ -405,7 +405,7 @@ def battle(player: Player):
         elif fight_run_choice == "2":
 
             # Display the flee message.
-            flee(player) 
+            flee() 
 
             # End the battle loop.
             fights_over = True
