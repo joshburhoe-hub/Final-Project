@@ -97,14 +97,14 @@ def fight_or_run(player: Player, enemy: Enemy) -> str:
     # Replace ~HEALTH~ with the player's current health as a string.
     # my_string.replace("old text", "new text")
     fight_message = fight_message.replace("~ENEMYNAME~", f"{enemy.name}") 
-    fight_message = fight_message.replace("~ENEMYNAME~", f"{player.health}") 
+    fight_message = fight_message.replace("~HEALTH~", f"{player.health}") 
 
     # Ask the player whether they want to fight or run.
-    fight_run_choice = input(f"{FIGHT_RUN_MESSAGE}") 
+    fight_run_choice = input(fight_message) 
 
     # Validate the player's choice.
-    while fight_run_choice != "1" or fight_run_choice != "2":
-        fight_run_choice = input("Do you want to run or continue fighting? \n1. Fight \n2. Run")
+    while fight_run_choice not in VALID_FIGHT_RUN_CHOICES:
+        fight_run_choice = input(FIGHT_RUN_REPEAT_MESSAGE)
 
     return fight_run_choice 
 
@@ -263,11 +263,11 @@ def rps(player: Player, enemy: Enemy) -> int:
     """
 
     # Ask the player to choose Rock, Paper, or Scissors.
-    player_rps_choice = input("Choose Rock, Paper, or Scissors: ") 
+    player_rps_choice = input(RPS_MESSAGE) 
 
     # Validate the player's choice.
-    while player_rps_choice != 1 and player_rps_choice != 2 and player_rps_choice != 3:
-        player_rps_choice = input("Choose Rock, Paper, or Scissors: ") 
+    while player_rps_choice not in VALID_RPS_CHOICES:
+        player_rps_choice = input(RPS_REPEAT_MESSAGE) 
 
     # The player's input is currently a string.
     # Convert it to an integer.
@@ -382,7 +382,7 @@ def battle(player: Player):
     )
 
     # Ask the player whether they want to fight or run.
-    fight_run_choice = input("Do you want to run or fight? \n1.run \n2.fight")
+    fight_run_choice = fight_or_run(player, enemy) 
 
     # Start by assuming that the fight is still going
     # and that there is no winner yet.
