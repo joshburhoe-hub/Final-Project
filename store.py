@@ -92,11 +92,11 @@ def shop(player: Player):
     while still_shopping:
 
         # Ask the player what they would like to buy.
-        player_store_choice = input("What would you like to buy? \n1. Weighted Rock \n2. Paper Armor \n3. Sharpened Scissors \n4. Crown of the Three Hands \n5. Exit Shop")
+        player_store_choice = input(STORE_MESSAGE)
 
         # Validate the player's choice.
-        while player_store_choice != "1" and player_store_choice != "2" and player_store_choice != "3" and player_store_choice != "4" and player_store_choice != "5": 
-            player_store_choice = input("What would you like to buy? \n1. Weighted Rock \n2. Paper Armor \n3. Sharpened Scissors \n4. Crown of the Three Hands \n5. Exit Shop")
+        while player_store_choice not in VALID_STORE_CHOICES: 
+            player_store_choice = input(STORE_REPEAT_MESSAGE)
 
         # ----------------------------------------------------
         # CHOICE 1: WEIGHTED ROCK
