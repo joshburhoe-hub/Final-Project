@@ -18,6 +18,7 @@ from text import (
 from constants import RPS_MAP
 from Bounty import (
     get_battle_enemy,
+    try_boss_second_stage,
     try_oracle_code,
     handle_secret_victory,
     reset_win_streak,
@@ -322,6 +323,7 @@ def battle(player: Player):
         if fight_run_choice == "1":
             rps_outcome = rps(player, enemy)
             handle_outcome(rps_outcome, player, enemy)
+            try_boss_second_stage(enemy)
 
         elif fight_run_choice == "2":
             reset_win_streak(player)
