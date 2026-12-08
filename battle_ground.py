@@ -3,11 +3,6 @@
 # Complete each function below according to its docstring.
 # Do not change the provided function names or parameters.
 # ============================================================
-# ============================================================
-# STUDENT IMPLEMENTATION FILE
-# Complete each function below according to its docstring.
-# Do not change the provided function names or parameters.
-# ============================================================
 import sys
 import random
 
