@@ -15,6 +15,44 @@ ENEMY_POOL = [
     ("Swamp Stalker", 8, 1, 4),
 ]
 
+DAN_ART = r"""
+           _..------.._
+         .'  _      _  '.
+        /   (o)    (o)   \
+       |     __    __     |
+       |    /  \__/  \    |
+        \   \__/    \__/   /
+         '.   \______/   .'
+           '---.____.---'
+             / /|    |\ \
+            / / |    | \ \
+           / /  |    |  \ \
+          (_/   |    |   \_)
+                |____|
+                /    \
+               |      |
+"""
+
+KEY_ART = r"""
+    .--.
+   /    \
+  |  ()  |
+   \    /
+    '--'
+     ||
+     ||==[]
+     ||
+"""
+
+STREAK_ART = r"""
+    ROCK             PAPER            SCISSORS
+    ____             _____            \   /
+   /    \           /     \            \ /
+  |      |         |       |            X
+   \____/          |_______|           / \
+                                      /   \
+"""
+
 
 def init_secrets(player: Player):
     """Attach secret tracking attributes to a Player instance."""
@@ -37,6 +75,7 @@ def buy_mysterious_key(player: Player):
     elif player.money >= MYSTERIOUS_KEY_PRICE:
         player.pay_gold(MYSTERIOUS_KEY_PRICE)
         player.has_mysterious_key = True
+        print(KEY_ART)
         print("You bought the Mysterious Key!")
         print("A dark presence stirs in the battlegrounds...")
     else:
@@ -46,6 +85,7 @@ def buy_mysterious_key(player: Player):
 def check_secret_ending(player: Player):
     """Trigger the secret ending text when buying the Crown with the Mysterious Key."""
     if getattr(player, "has_mysterious_key", False):
+        print(KEY_ART)
         print("\n*** SECRET ENDING UNLOCKED ***")
         print(
             "With the Mysterious Key and the Crown united, you open the sealed "
@@ -57,6 +97,7 @@ def get_battle_enemy(player: Player) -> Enemy:
     """Return the secret final boss if holding the Mysterious Key, else a random enemy."""
     if getattr(player, "has_mysterious_key", False):
         print("\nThe Mysterious Key vibrates! A secret boss emerges from the abyss!")
+        print(DAN_ART)
         return Enemy(
             name="Dan the Python Lord",
             health=18,
@@ -98,6 +139,7 @@ def handle_secret_victory(player: Player, enemy: Enemy):
         player.has_streak_accessory = True
         player.update_min_dmg(STREAK_ACCESSORY_DMG_BONUS)
         player.update_max_dmg(STREAK_ACCESSORY_DMG_BONUS)
+        print(STREAK_ART)
         print("\n*** SECRET ACCESSORY UNLOCKED: Hand of the Untouchable! ***")
         print(
             f"For winning {current_streak} battles in a row, your min and max damage "
