@@ -16,7 +16,7 @@ from text import (
     RPS_REPEAT_MESSAGE,
 )
 from constants import RPS_MAP
-from secrets import (
+from Bounty import (
     get_battle_enemy,
     try_oracle_code,
     handle_secret_victory,
