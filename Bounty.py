@@ -5,6 +5,10 @@ from constants import RPS_MAP
 MYSTERIOUS_KEY_PRICE = 20
 STREAK_ACCESSORY_DMG_BONUS = 3
 SECRET_RPS_CODE = "oracle"
+BOSS_NAME = "Dan the Python Lord"
+BOSS_STAGE_2_HP = 14
+BOSS_STAGE_2_MIN_DMG = 4
+BOSS_STAGE_2_MAX_DMG = 7
 
 # Randomized pool of regular enemies: (name, health, min_damage, max_damage)
 ENEMY_POOL = [
@@ -13,10 +17,9 @@ ENEMY_POOL = [
     ("Stone Golem", 10, 2, 4),
     ("Shadow Bandit", 7, 2, 3),
     ("Swamp Stalker", 8, 1, 4),
-    ("Juan", 3, 1, 7)
 ]
 
-DAN_ART = r"""
+DAN_STAGE_1_ART = r"""
            _..------.._
          .'  _      _  '.
         /   (o)    (o)   \
@@ -32,6 +35,33 @@ DAN_ART = r"""
                 |____|
                 /    \
                |      |
+"""
+
+DAN_STAGE_2_ART = r"""
+                     .-------.
+                   .'  _   _  '.
+                  /   (x) (x)   \
+                 |     __v__     |
+                 |    / /| |\ \    |
+                  \  / / | | \ \  /
+                   '._/  | |  \_.'
+                     `---| |---`
+                    .----' '----.
+                  .'  /  | |  \  '.
+                 /   /   | |   \   \
+                /   /   _| |_   \   \
+               |   |   /     \   |   |
+               |   |  |  / \  |  |   |
+                \  \  | |   | |  /  /
+                 \  \ | |   | | /  /
+                  '. \_/  | |  \_/ .'
+                    `-----' '-----`
+                          | |
+                        _/   \_
+                       /       \
+                      /  /   \  \
+                     /  /     \  \
+                    (__/       \__)
 """
 
 KEY_ART = r"""
@@ -98,13 +128,15 @@ def get_battle_enemy(player: Player) -> Enemy:
     """Return the secret final boss if holding the Mysterious Key, else a random enemy."""
     if getattr(player, "has_mysterious_key", False):
         print("\nThe Mysterious Key vibrates! A secret boss emerges from the abyss!")
-        print(DAN_ART)
-        return Enemy(
-            name="Dan the Python Lord",
-            health=40,
+        print(DAN_STAGE_1_ART)
+        boss = Enemy(
+            name=BOSS_NAME,
+            health=18,
             min_damage=3,
-            max_damage=7,
+            max_damage=6,
         )
+        boss.second_stage_triggered = False
+        return boss
 
     name, health, min_dmg, max_dmg = random.choice(ENEMY_POOL)
     return Enemy(
@@ -113,6 +145,31 @@ def get_battle_enemy(player: Player) -> Enemy:
         min_damage=min_dmg,
         max_damage=max_dmg,
     )
+
+
+def try_boss_second_stage(enemy: Enemy) -> bool:
+    """
+    Trigger Dan's second stage once when his HP reaches 0 or below.
+    Returns True if the battle should continue into stage 2.
+    """
+    if (
+        enemy.name == BOSS_NAME
+        and enemy.health <= 0
+        and not getattr(enemy, "second_stage_triggered", False)
+    ):
+        enemy.second_stage_triggered = True
+        enemy.health = BOSS_STAGE_2_HP
+        enemy.min_damage = BOSS_STAGE_2_MIN_DMG
+        enemy.max_damage = BOSS_STAGE_2_MAX_DMG
+        print(DAN_STAGE_2_ART)
+        print("\n*** STAGE 2: DAN UNLEASHES HIS TRUE FORM! ***")
+        print(
+            f"{enemy.name} channels the Mysterious Key and rises again with "
+            f"{enemy.health} HP and {enemy.min_damage}-{enemy.max_damage} damage!"
+        )
+        return True
+
+    return False
 
 
 def try_oracle_code(player: Player, enemy: Enemy, enemy_rps_choice: int, raw_choice: str) -> bool:
@@ -147,10 +204,10 @@ def handle_secret_victory(player: Player, enemy: Enemy):
             f"each increased by {STREAK_ACCESSORY_DMG_BONUS}!"
         )
 
-    if enemy.name == "Dan the Python Lord":
+    if enemy.name == BOSS_NAME:
         bonus_gold = 10
         player.money += bonus_gold
-        print(f"You claimed Dan the Python Lord's secret hoard: +{bonus_gold} bonus gold!")
+        print(f"You claimed {BOSS_NAME}'s secret hoard: +{bonus_gold} bonus gold!")
         print("The shadow over the arena lifts—bring the Crown to seal your secret ending!")
 
 
