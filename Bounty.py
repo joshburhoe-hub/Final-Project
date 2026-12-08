@@ -58,7 +58,7 @@ def get_battle_enemy(player: Player) -> Enemy:
     if getattr(player, "has_mysterious_key", False):
         print("\nThe Mysterious Key vibrates! A secret boss emerges from the abyss!")
         return Enemy(
-            name="Malakor, Lord of Hands",
+            name="Dan the Python Lord",
             health=18,
             min_damage=3,
             max_damage=6,
@@ -104,10 +104,10 @@ def handle_secret_victory(player: Player, enemy: Enemy):
             f"each increased by {STREAK_ACCESSORY_DMG_BONUS}!"
         )
 
-    if enemy.name == "Malakor, Lord of Hands":
+    if enemy.name == "Dan the Python Lord":
         bonus_gold = 10
         player.money += bonus_gold
-        print(f"You claimed Malakor's secret hoard: +{bonus_gold} bonus gold!")
+        print(f"You claimed Dan the Python Lord's secret hoard: +{bonus_gold} bonus gold!")
         print("The shadow over the arena lifts—bring the Crown to seal your secret ending!")
 
 
