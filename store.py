@@ -19,6 +19,13 @@ from constants import (
     SCISSORS_MAX_DAMAGE_BONUS,
     CROWN_PRICE,
 )
+from secrets import (
+    show_secret_shop_hint,
+    buy_mysterious_key,
+    check_secret_ending,
+)
+
+EXTENDED_STORE_CHOICES = VALID_STORE_CHOICES + ["6"]
 
 
 def shop(player: Player):
@@ -91,11 +98,12 @@ def shop(player: Player):
 
     while still_shopping:
 
-        # Ask the player what they would like to buy.
+        # Show the secret hint if available, then ask what to buy.
+        show_secret_shop_hint(player)
         player_store_choice = input(STORE_MESSAGE)
 
         # Validate the player's choice.
-        while player_store_choice not in VALID_STORE_CHOICES: 
+        while player_store_choice not in EXTENDED_STORE_CHOICES:
             player_store_choice = input(STORE_REPEAT_MESSAGE)
 
         # ----------------------------------------------------
@@ -112,14 +120,14 @@ def shop(player: Player):
 
                 # Subtract the price from the player's money.
                 # HINT: Look at the Player methods in game_utils.py.
-                player.pay_gold(ROCK_PRICE) 
+                player.pay_gold(ROCK_PRICE)
 
                 # Mark the item as owned.
-                player.has_weighted_rock = True 
+                player.has_weighted_rock = True
 
                 # Apply the minimum-damage bonus.
                 # HINT: Look at the Player methods in game_utils.py.
-                player.update_min_dmg(ROCK_MIN_DAMAGE_BONUS) 
+                player.update_min_dmg(ROCK_MIN_DAMAGE_BONUS)
 
                 print("You bought a Weighted Rock!")
                 print(
@@ -144,10 +152,10 @@ def shop(player: Player):
                 player.pay_gold(PAPER_PRICE)
 
                 # Mark the item as owned.
-                player.has_paper_armor = True 
+                player.has_paper_armor = True
 
                 # Apply the maximum-health bonus.
-                player.update_max_health(PAPER_MAX_HEALTH_BONUS) 
+                player.update_max_health(PAPER_MAX_HEALTH_BONUS)
 
                 print("You bought Paper Armor!")
                 print(
@@ -169,13 +177,13 @@ def shop(player: Player):
             elif player.money >= SCISSORS_PRICE:
 
                 # Pay for the item.
-                player.pay_gold(SCISSORS_PRICE) 
+                player.pay_gold(SCISSORS_PRICE)
 
                 # Mark the item as owned.
-                player.has_sharpened_scissors = True 
+                player.has_sharpened_scissors = True
 
                 # Apply the maximum-damage bonus.
-                player.update_max_dmg(SCISSORS_MAX_DAMAGE_BONUS) 
+                player.update_max_dmg(SCISSORS_MAX_DAMAGE_BONUS)
 
                 print("You bought Sharpened Scissors!")
                 print(
@@ -189,7 +197,7 @@ def shop(player: Player):
         # ----------------------------------------------------
         # CHOICE 4: CROWN OF THE THREE HANDS
         # ----------------------------------------------------
-        elif player_store_choice =="4":
+        elif player_store_choice == "4":
 
             # Check whether the player already owns the crown.
             if player.has_crown == True:
@@ -202,17 +210,18 @@ def shop(player: Player):
                 player.pay_gold(CROWN_PRICE)
 
                 # The crown is the game's win condition.
-                player.has_crown = True 
+                player.has_crown = True
 
                 print("You bought the Crown of the Three Hands!")
                 print(
                     "You now possess the legendary prize of "
                     "Rock, Paper, Scissors!"
                 )
+                check_secret_ending(player)
 
                 # Leave the store immediately after purchasing it.
                 # We do this because it is the win condition of our game.
-                still_shopping = False 
+                still_shopping = False
 
             else:
                 print("You do not have enough gold.")
@@ -222,7 +231,13 @@ def shop(player: Player):
         # ----------------------------------------------------
         elif player_store_choice == "5":
             print("You leave the shop.")
-            still_shopping = False 
+            still_shopping = False
+
+        # ----------------------------------------------------
+        # CHOICE 6: MYSTERIOUS KEY (SECRET)
+        # ----------------------------------------------------
+        elif player_store_choice == "6":
+            buy_mysterious_key(player)
 
         # Pause only if the player is staying in the store.
         if still_shopping:
