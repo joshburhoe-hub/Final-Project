@@ -3,11 +3,6 @@
 # Complete each function below according to its docstring.
 # Do not change the provided function names or parameters.
 # ============================================================
-# ============================================================
-# STUDENT IMPLEMENTATION FILE
-# Complete each function below according to its docstring.
-# Do not change the provided function names or parameters.
-# ============================================================
 
 import sys
 import random
@@ -36,7 +31,7 @@ from constants import (
     STARTING_MAX_DMG_HIGH,
 )
 
-from secrets import init_secrets
+from Bounty import init_secrets
 
 
 def check_name_validity(player_name: str) -> bool:
