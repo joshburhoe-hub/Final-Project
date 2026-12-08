@@ -59,7 +59,7 @@ def get_battle_enemy(player: Player) -> Enemy:
         print("\nThe Mysterious Key vibrates! A secret boss emerges from the abyss!")
         return Enemy(
             name="Dan the Python Lord",
-            health=18,
+            health=40,
             min_damage=3,
             max_damage=6,
         )
