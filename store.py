@@ -19,7 +19,7 @@ from constants import (
     SCISSORS_MAX_DAMAGE_BONUS,
     CROWN_PRICE,
 )
-from secrets import (
+from Bounty import (
     show_secret_shop_hint,
     buy_mysterious_key,
     check_secret_ending,
