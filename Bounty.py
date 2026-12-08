@@ -17,6 +17,7 @@ ENEMY_POOL = [
     ("Stone Golem", 10, 2, 4),
     ("Shadow Bandit", 7, 2, 3),
     ("Swamp Stalker", 8, 1, 4),
+    ("Juan", 1, 5, 9) 
 ]
 
 DAN_STAGE_1_ART = r"""
@@ -131,9 +132,9 @@ def get_battle_enemy(player: Player) -> Enemy:
         print(DAN_STAGE_1_ART)
         boss = Enemy(
             name=BOSS_NAME,
-            health=18,
+            health=50,
             min_damage=3,
-            max_damage=6,
+            max_damage=7,
         )
         boss.second_stage_triggered = False
         return boss
