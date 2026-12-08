@@ -13,6 +13,7 @@ ENEMY_POOL = [
     ("Stone Golem", 10, 2, 4),
     ("Shadow Bandit", 7, 2, 3),
     ("Swamp Stalker", 8, 1, 4),
+    ("Juan", 3, 1, 7)
 ]
 
 DAN_ART = r"""
@@ -100,9 +101,9 @@ def get_battle_enemy(player: Player) -> Enemy:
         print(DAN_ART)
         return Enemy(
             name="Dan the Python Lord",
-            health=18,
+            health=40,
             min_damage=3,
-            max_damage=6,
+            max_damage=7,
         )
 
     name, health, min_dmg, max_dmg = random.choice(ENEMY_POOL)
